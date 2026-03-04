@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "appId": null,
+  "appDisplayName": "Dataverse Sample App",
+  "region": "prod",
+  "environmentId": "3847ed0b-83c4-ee7e-bd2f-21e512369c17",
+  "description": " ",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "localAppUrl": "http://localhost:3000",
+  "logoPath": "Default",
+  "connectionReferences": {},
+  "databaseReferences": {
+    "default.cds": {
+      "dataSources": {
+        "projects": {
+          "entitySetName": "pcodes_projects",
+          "logicalName": "pcodes_project"
+        },
+        "tasks": {
+          "entitySetName": "pcodes_tasks",
+          "logicalName": "pcodes_task"
+        }
+      },
+      "environmentVariableName": ""
+    }
+  }
+}
