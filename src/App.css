@@ -1,0 +1,90 @@
+.app-shell {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #f4f8ff 0%, #eef4fb 100%);
+  overflow: hidden;
+}
+
+.app-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-navbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid #dde7f2;
+  background: linear-gradient(135deg, #0f6cbd 0%, #185abd 100%);
+  color: #ffffff;
+}
+
+.app-navbar__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-navbar__title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.app-navbar__subtitle {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.app-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-navbar__date {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.app-data-table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.app-table-header-cell {
+  font-weight: 700;
+  color: #12314f;
+  background: #e9f2ff;
+  border-bottom: 1px solid #c7dbf6;
+}
+
+.app-table-row {
+  transition: background-color 0.18s ease-in-out;
+}
+
+.app-table-row:hover {
+  background: #f7fbff;
+}
+
+.app-empty-state {
+  color: #4b5563;
+  background: #f8fbff;
+  border: 1px dashed #bfd3ee;
+  border-radius: 10px;
+}
+
+.app-highlight-card {
+  border: 1px solid #c7dbf6;
+  box-shadow: 0 6px 18px rgba(15, 108, 189, 0.08);
+}
+
+.app-cta-btn {
+  margin-top: 8px;
+}

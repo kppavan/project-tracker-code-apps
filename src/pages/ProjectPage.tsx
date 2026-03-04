@@ -10,7 +10,14 @@ export function ProjectsPage() {
     setSelectedProjectId(projectId);
   };
   return (
-    <div style={{ display: "flex", height: "100vh" }}>
+    <div
+      style={{
+        display: "flex",
+        height: "100%",
+        minHeight: 0,
+        overflow: "hidden",
+      }}
+    >
       <ProjectsSideBar
         selectedProjectId={selectedProjectId}
         onProjectSelect={handleProjectSelect}

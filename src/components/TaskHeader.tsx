@@ -6,7 +6,7 @@ interface Props {
 
 export function TaskHeader({ projectId }: Props) {
   return (
-    <Card>
+    <Card className="app-highlight-card">
       <CardHeader
         header="Tasks"
         description={`Project ID: ${projectId}`}

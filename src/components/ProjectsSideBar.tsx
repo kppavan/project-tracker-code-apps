@@ -22,20 +22,31 @@ export function ProjectsSideBar({ selectedProjectId, onProjectSelect }: Props) {
         padding: "16px",
         display: "flex",
         flexDirection: "column",
-        gap: "20px",
+        gap: "12px",
+        height: "100%",
+        minHeight: 0,
       }}
     >
       <Card>
         <CardHeader header="Create Project" />
         <CreateProjectForm onProjectCreated={refreshProjects} />
       </Card>
-      <Card>
+      <Card
+        style={{
+          flex: 1,
+          minHeight: 0,
+          display: "flex",
+          flexDirection: "column",
+        }}
+      >
         <CardHeader header="Projects" />
-        <ProjectList
-          refreshKey={refreshKey}
-          selectedProjectId={selectedProjectId}
-          onProjectSelect={onProjectSelect}
-        />
+        <div style={{ flex: 1, minHeight: 0, overflowY: "auto" }}>
+          <ProjectList
+            refreshKey={refreshKey}
+            selectedProjectId={selectedProjectId}
+            onProjectSelect={onProjectSelect}
+          />
+        </div>
       </Card>
     </div>
   );

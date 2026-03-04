@@ -1,60 +1,77 @@
 import { Button, Checkbox, Field, Input } from "@fluentui/react-components";
 import { useState } from "react";
 import { Pcodes_tasksService } from "../generated";
+import { DatePicker } from "@fluentui/react-datepicker-compat";
+import dayjs from "dayjs";
 
 interface Props {
   projectId: string;
+  onTaskCreated?: () => void;
 }
 
-export function CreateTaskForm({ projectId }: Props) {
+export function CreateTaskForm({ projectId, onTaskCreated }: Props) {
   const [taskName, setTaskName] = useState("");
-  const [dueDate, setDueDate] = useState("");
+  const [dueDate, setDueDate] = useState<Date | null>(null);
   const [completed, setCompleted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const createTask = async () => {
-    const newTask: any = {
+    if (!taskName.trim()) {
+      return;
+    }
+
+    const newTask = {
       pcodes_taskname: taskName,
-      pcodes_duedate: dueDate,
+      pcodes_duedate: dueDate ? dayjs(dueDate).format("YYYY-MM-DD") : "",
       pcodes_completed: completed,
       "pcodes_ProjectID@odata.bind": `/pcodes_projects(${projectId})`,
-    };
+    } as unknown as Parameters<typeof Pcodes_tasksService.create>[0];
 
     try {
+      setIsSubmitting(true);
       const result = await Pcodes_tasksService.create(newTask);
 
       console.log(result);
       setTaskName("");
-      setDueDate("");
+      setDueDate(null);
       setCompleted(false);
+      onTaskCreated?.();
     } catch (err) {
       console.error("Failed to create task", err);
+    } finally {
+      setIsSubmitting(false);
     }
   };
   return (
     <div>
-      <h3>Create Task</h3>
       <Field label="Task Name">
         <Input
           value={taskName}
           placeholder="Sample Task"
+          required
           onChange={(e) => setTaskName(e.target.value)}
         ></Input>
       </Field>
       <Field label="Due Date">
-        <Input
-          type="date"
+        <DatePicker
           value={dueDate}
-          onChange={(e) => setDueDate(e.target.value)}
-        ></Input>
+          placeholder="Select due date"
+          onSelectDate={(date) => setDueDate(date ?? null)}
+        />
       </Field>
       <Field label="Completed">
         <Checkbox
           checked={completed}
           label={completed ? "Yes" : "No"}
-          onChange={(ev, data) => setCompleted(!!data.checked)}
+          onChange={(_, data) => setCompleted(!!data.checked)}
         />
       </Field>
-      <Button appearance="primary" onClick={createTask}>
+      <Button
+        appearance="primary"
+        onClick={createTask}
+        disabled={isSubmitting}
+        className="app-cta-btn"
+      >
         Create
       </Button>
     </div>

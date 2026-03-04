@@ -2,11 +2,14 @@ import { useState, useEffect } from "react";
 import { Pcodes_projectsService } from "../generated";
 import type { Pcodes_projects } from "../generated/models/Pcodes_projectsModel";
 import {
+  Spinner,
+  Table,
   TableBody,
   TableCell,
   TableHeader,
   TableHeaderCell,
   TableRow,
+  Text,
 } from "@fluentui/react-components";
 import dayjs from "dayjs";
 
@@ -21,10 +24,12 @@ export function ProjectList({
   onProjectSelect,
 }: props) {
   const [projects, setProjects] = useState<Pcodes_projects[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
+        setIsLoading(true);
         const result = await Pcodes_projectsService.getAll({
           select: [
             "pcodes_projectid",
@@ -32,27 +37,42 @@ export function ProjectList({
             "pcodes_projectname",
             "pcodes_startdate",
           ],
+          orderBy: ["createdon desc"],
         });
         if (result.data) {
           setProjects(result.data);
         }
       } catch (err) {
         console.error("Failed to load projects", err);
+      } finally {
+        setIsLoading(false);
       }
     };
 
     fetchData();
   }, [refreshKey]);
 
-  return (
-    <>
-      <h2>Projects</h2>
+  if (isLoading) {
+    return <Spinner label="Loading projects..." />;
+  }
 
+  if (!projects.length) {
+    return <Text className="app-empty-state">No projects found.</Text>;
+  }
+
+  return (
+    <Table aria-label="Projects table" className="app-data-table">
       <TableHeader>
         <TableRow>
-          <TableHeaderCell>Project Name</TableHeaderCell>
-          <TableHeaderCell>Budget</TableHeaderCell>
-          <TableHeaderCell>Start Date</TableHeaderCell>
+          <TableHeaderCell className="app-table-header-cell">
+            Project Name
+          </TableHeaderCell>
+          <TableHeaderCell className="app-table-header-cell">
+            Budget
+          </TableHeaderCell>
+          <TableHeaderCell className="app-table-header-cell">
+            Start Date
+          </TableHeaderCell>
         </TableRow>
       </TableHeader>
 
@@ -63,9 +83,13 @@ export function ProjectList({
             <TableRow
               key={project.pcodes_projectid}
               onClick={() => onProjectSelect(project.pcodes_projectid)}
+              className="app-table-row"
               style={{
                 cursor: "pointer",
-                backgroundColor: isSelected ? "#f3f2f1" : "transparent",
+                backgroundColor: isSelected ? "#e8f2ff" : "transparent",
+                borderLeft: isSelected
+                  ? "3px solid #0f6cbd"
+                  : "3px solid transparent",
               }}
             >
               <TableCell>{project.pcodes_projectname}</TableCell>
@@ -77,6 +101,6 @@ export function ProjectList({
           );
         })}
       </TableBody>
-    </>
+    </Table>
   );
 }
