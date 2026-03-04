@@ -1,75 +1,103 @@
-# React + TypeScript + Vite
+# Dataverse Task Hub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript + Vite app (Power Apps Code Apps compatible) for managing:
+- Projects (left sidebar)
+- Tasks by selected project (right workspace)
 
-It is preconfigured to work with Power Apps Code Apps.
+## Features
 
-Currently, two official plugins are available:
+- Project and task CRUD foundations (create + list implemented)
+- Fixed top navbar with app branding/actions
+- Left pane:
+  - Fixed `Create Project` section
+  - Scrollable project table
+- Right pane:
+  - Fixed task header
+  - Scrollable task table
+  - Fixed `Create Task` section
+- Fluent UI loading states (`Spinner`)
+- Empty states when no data exists
+- Task refresh immediately after creating a new task
+- Fluent UI Date Picker integration for:
+  - Project start date
+  - Task due date
+- UX styling improvements:
+  - Bold/high-contrast table headers
+  - Hover states
+  - Selection highlight in project list
+  - Status badges for task state
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
 
-## React Compiler
+- React 19
+- TypeScript
+- Vite
+- Fluent UI v9 (`@fluentui/react-components`)
+- Fluent Date Picker compat package (`@fluentui/react-datepicker-compat`)
+- Day.js (date formatting)
+- Generated Dataverse client services under `src/generated/`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Project Structure
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```txt
+src/
+  components/
+    AppNavbar.tsx
+    ProjectsSideBar.tsx
+    ProjectList.tsx
+    TaskWorkspace.tsx
+    TaskHeader.tsx
+    TaskList.tsx
+    CreateProjectForm.tsx
+    CreateTaskForm.tsx
+  generated/
+    models/
+    services/
+  pages/
+    ProjectPage.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 1. Install dependencies
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
+
+### 2. Run in development
+
+```bash
+npm run dev
+```
+
+### 3. Lint
+
+```bash
+npm run lint
+```
+
+### 4. Build
+
+```bash
+npm run build
+```
+
+### 5. Preview production build
+
+```bash
+npm run preview
+```
+
+## Notes
+
+- App layout is viewport-fitted (`100dvh`) with page-level scrolling disabled.
+- Internal panels (project list / task list) handle their own scrolling.
+- Dates selected via Date Picker are sent to Dataverse in `YYYY-MM-DD` format.
+
+## Future Enhancements
+
+- Edit/Delete for projects and tasks
+- Project/task search and filters
+- Pagination/virtualization for large lists
+- Toast notifications for create/fetch success and failures
